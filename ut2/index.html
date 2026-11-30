@@ -710,6 +710,24 @@ html.emb.full,html.emb.full body{background:#000}
 .gm-turn[hidden]{display:none}
 .gm-turn .btn{margin-left:auto;cursor:pointer;height:60px}
 .gm-turn,.gm-turn *{white-space:nowrap}.qz-start .lead{max-width:none!important}
+
+/* ---- ruleta: flujo guiado ---- */
+.rl-card{gap:16px!important;min-height:600px;align-content:start}
+.rl-steps{list-style:none;margin:0 0 6px;padding:0;display:flex;gap:10px;counter-reset:st}
+.rl-steps li{counter-increment:st;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;background:#1c1c1f0a;font:600 22px/1 var(--font-body);color:#8a8a93}
+.rl-steps li::before{content:counter(st);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1c1c1f14;font:800 17px/1 var(--font-display)}
+#rlCard[data-st="spin"] [data-k="spin"],#rlCard[data-st="spinning"] [data-k="spin"],#rlCard[data-st="win"] [data-k="spin"],#rlCard[data-st="ask"] [data-k="ask"],#rlCard[data-st="check"] [data-k="check"],#rlCard[data-st="fail"] [data-k="check"]{background:#ef8a3c1f;color:var(--text)}
+#rlCard[data-st="spin"] [data-k="spin"]::before,#rlCard[data-st="spinning"] [data-k="spin"]::before,#rlCard[data-st="win"] [data-k="spin"]::before,#rlCard[data-st="ask"] [data-k="ask"]::before,#rlCard[data-st="check"] [data-k="check"]::before,#rlCard[data-st="fail"] [data-k="check"]::before{background:#ef8a3c;color:#fff}
+.rl-a{margin:0;font:800 40px/1.1 var(--font-display);color:var(--c-narrativa);min-height:0}
+.rl-a:empty,.rl-res:empty{display:none}
+.rl-res{margin:0;align-self:start;justify-self:start;padding:12px 22px;border-radius:999px;background:#1c1c1f0d;font:700 26px/1.2 var(--font-body)}
+.rl-res.okk{background:#e3f1e2;color:#2f6b2c}.rl-res.ko{background:#fbe3e8;color:#b03a55}
+.rl-bt{display:flex;flex-wrap:wrap;gap:12px}
+.rl-b{display:none!important;cursor:pointer;height:68px;font-size:26px!important}
+#rlCard[data-st="spin"] [data-a="spin"],#rlCard[data-st="ask"] [data-a="check"],#rlCard[data-st="check"] [data-a="ok"],#rlCard[data-st="check"] [data-a="ko"],#rlCard[data-st="win"] [data-a="again"],#rlCard[data-st="fail"] [data-a="next"]{display:inline-flex!important}
+#rlCard .tm-b{display:none}#rlCard .tm{min-height:64px}
+#rlCard[data-st="spin"] .tm,#rlCard[data-st="win"] .tm,#rlCard[data-st="fail"] .tm,#rlCard[data-st="spinning"] .tm{visibility:hidden}
+.s-ruleta .wheel{cursor:pointer}
 </style></head><body>
 <div class="viewer" id="viewer"><div class="zoom" id="zoom"><div class="stage" id="stage">
 <section class="slide s-cover s-cover2" data-name="Portada"><figure class="cvO-frame" aria-hidden="true"><img src="img/portada.jpg" alt=""></figure><p class="cvO-top"><span class="cv3-dot"></span>Operaciones auxiliares de almacenaje<span class="cvO-sep">·</span><b>UT2 · Etiquetado y codificación</b></p><div class="in"><h1 class="cover-h cvO-h"><span class="h-b">¿Original o fake? <span class="wg">El código lo sabe.</span></span></h1><p class="sub cvO-sub">Aprende a leer lo que esconde cada etiqueta antes de que te la cuelen.</p></div></section>
@@ -870,9 +888,19 @@ html.emb.full,html.emb.full body{background:#000}
 <div class="card-w rs-card"><p class="rs-k" id="rsK">Pulsa una letra</p><p class="gm-turn" id="rsTurn" hidden><span>¡Cambio de turno!</span><button type="button" class="btn btn--dark" id="rsNext">▶ Siguiente equipo</button></p><p class="rs-q" id="rsQ">…</p><p class="rs-a" id="rsA"></p>
 <div class="rs-bt"><button type="button" class="btn" data-r="show">Ver respuesta</button><button type="button" class="btn ok" data-r="ok">✓ Acierto</button><button type="button" class="btn ko" data-r="ko">✗ Fallo</button><button type="button" class="btn" data-r="pass">Pasapalabra</button></div>
 <div class="tm" data-s="20"><button class="tm-b" type="button">⏱ 20 s</button><span class="tm-n"></span><span class="tm-r">¡Tiempo! ↩ Rebote</span></div></div></div><div class="rs-w"><div class="rosco" id="rosco"></div></div><script type="application/json" id="rsData">[["A", "Asociación que da los códigos de barras en España", "AECOC"], ["B", "En una caja pone 3/5: es el … 3 de 5", "Bulto"], ["C", "El (17) de la etiqueta del palé es la fecha de …", "Caducidad"], ["D", "Cuadradito que llevan las cajas de medicamentos", "Data Matrix"], ["E", "Código de 13 números que lleva una lata", "EAN-13"], ["F", "Producto que copia a una marca sin permiso", "Falsificación"], ["G", "Código de 14 números de una caja: … -14", "GTIN"], ["H", "Si la caja lleva un paraguas, hay que protegerla de la …", "Humedad"], ["I", "Primer número del GTIN-14, el que dice el tipo de envase", "Indicador"], ["J", "Contiene la J: lo que escanea el mozo en vez de lata por lata", "Caja"], ["K", "Unidad del peso que va escrita en la caja", "Kilo"], ["L", "El (10) de la etiqueta del palé", "Lote"], ["M", "Trabajador del almacén que escanea las cajas", "Mozo"], ["N", "«… de seguimiento»: el que te dan para seguir tu paquete", "Número"], ["Ñ", "Contiene la Ñ: el EAN-8 se usa en productos muy …", "Pequeños"], ["O", "La etiqueta que pide la ley es la …", "Obligatoria"], ["P", "Dibujo de la caja que da una orden, como la copa rota", "Pictograma"], ["Q", "Cuadrado de puntos de tu entrada del partido", "QR"], ["R", "Chip que llevan las etiquetas de Zara", "RFID"], ["S", "Número de …: el que te dice dónde está tu paquete", "Seguimiento"], ["T", "Seguir la pista de un producto, de la fábrica a tu casa", "Trazabilidad"], ["U", "La cajera no escanea la caja, escanea la …", "Unidad"], ["V", "Aparato que comprueba si un código está bien impreso", "Verificador"], ["W", "Contiene la W: app de segunda mano donde hay que mirar si algo es fake", "Wallapop"], ["X", "Consola de Microsoft (su caja también lleva código)", "Xbox"], ["Y", "Contiene la Y: la etiqueta obligatoria la exige la …", "Ley"], ["Z", "Tienda de ropa que usa chips RFID en sus etiquetas", "Zara"]]</script></div></section>
-<section class="slide s-ruleta" data-name="Ruleta" style="--c:var(--c-gami)"><div class="in"><div class="gm-intro"><div class="gm-in"><p class="eyebrow">Gran final · 2</p><h2 class="h-ch">La ruleta.</h2><ol class="gm-rules"><li><b>1</b><span>Por equipos y por turnos: girad la ruleta.</span></li><li><b>2</b><span>Tenéis <b>20 segundos</b> para responder la pregunta que salga.</span></li><li><b>3</b><span>Si falláis o se acaba el tiempo, <b>rebota</b> al siguiente equipo.</span></li></ol><button class="btn btn--dark gm-go" type="button">▶ Empezar</button></div></div><div class="rl-l"><div class="chapter"><p class="eyebrow">Gran final · 2</p><h2 class="h-md">La ruleta.</h2></div>
-<div class="card-w rl-card"><p class="rs-k" id="rlK">Gira la ruleta</p><p class="rs-q" id="rlQ">…</p><div class="rv"><button class="rv-b" type="button"><span class="rv-l">Ver solución</span><span class="rv-h">Ocultar</span></button><div class="rv-a"><span id="rlA"></span></div></div><div class="tm" data-s="20"><button class="tm-b" type="button">⏱ 20 s</button><span class="tm-n"></span><span class="tm-r">¡Tiempo! ↩ Rebote</span></div></div></div>
-<div class="rl-w"><div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="-300 -300 600 600"></svg><div class="pin"></div></div><button type="button" class="btn btn--dark spin" id="spin">🎡 Girar</button></div>
+<section class="slide s-ruleta" data-name="Ruleta" style="--c:var(--c-gami)"><div class="in"><div class="gm-intro"><div class="gm-in"><p class="eyebrow">Gran final · 2</p><h2 class="h-ch">La ruleta.</h2><ol class="gm-rules"><li><b>1</b><span>Girad la ruleta y responded la pregunta que salga en <b>20 segundos</b>.</span></li><li><b>2</b><span>Pulsad <b>Comprobar</b>: si acertáis, <b>punto y volvéis a girar</b>.</span></li><li><b>3</b><span>Si falláis o se acaba el tiempo, <b>rebota</b>: juega el siguiente equipo.</span></li></ol><button class="btn btn--dark gm-go" type="button">▶ Empezar</button></div></div><div class="rl-l"><div class="chapter"><p class="eyebrow">Gran final · 2</p><h2 class="h-md">La ruleta.</h2></div>
+<div class="card-w rl-card" id="rlCard" data-st="spin">
+<ol class="rl-steps"><li data-k="spin">Girar</li><li data-k="ask">Responder</li><li data-k="check">Comprobar</li></ol>
+<p class="rs-k" id="rlK">Turno de un equipo</p><p class="rs-q" id="rlQ">Gira la ruleta para sacar una pregunta.</p>
+<p class="rl-a" id="rlA"></p><p class="rl-res" id="rlRes"></p>
+<div class="rl-bt">
+<button type="button" class="btn btn--dark rl-b" data-a="spin">🎡 Girar</button>
+<button type="button" class="btn btn--dark rl-b" data-a="check">Comprobar</button>
+<button type="button" class="btn ok rl-b" data-a="ok">✓ Acierto</button><button type="button" class="btn ko rl-b" data-a="ko">✗ Fallo</button>
+<button type="button" class="btn btn--dark rl-b" data-a="again">🎡 Girar otra vez</button>
+<button type="button" class="btn btn--dark rl-b" data-a="next">▶ Siguiente equipo</button>
+</div><div class="tm" data-s="20"><button class="tm-b" type="button">⏱ 20 s</button><span class="tm-n"></span><span class="tm-r">¡Tiempo! ↩ Rebote</span></div></div></div>
+<div class="rl-w"><div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="-300 -300 600 600"></svg><div class="pin"></div></div></div>
 <script type="application/json" id="rlData">{"Cálculo": [["Dígito del EAN-13 841234567890", "5"], ["Dígito del GTIN-14 1 841234567890", "2"], ["GTIN-14 de la caja de 24 (indicador 2) de esa lata", "28412345678909"]], "Etiquetas": [["«Edición limitada» es una etiqueta…", "Persuasiva"], ["«100 % algodón» es una etiqueta…", "Obligatoria"], ["¿Qué falta en un fake típico?", "Composición o país"]], "Palés": [["¿Qué es el (17)?", "La caducidad"], ["Lee 270315", "15/03/2027"], ["¿Qué es el (37)?", "La cantidad"]], "¿Quién lo lee?": [["La lata en el súper", "La cajera"], ["La caja de 12 mandos", "El mozo"], ["El número LP…CN", "Tú, en la app"]], "Pictogramas": [["Una copa rota significa…", "Frágil"], ["Un paraguas significa…", "Proteger de la humedad"], ["Un rombo con un 9 significa…", "Baterías de litio"]], "Comodín": [["Un dato real de falsificaciones en España", "7,3 millones requisadas en 2025"], ["¿Qué usa Zara en sus etiquetas?", "RFID"], ["¿Con qué empieza y acaba un Code 39?", "Con un asterisco"]]}</script></div></section>
 <section class="slide s-quiz" data-name="Gran final" style="--c:var(--c-retos)"><div class="in"><div class="qz" data-s="20"><div class="qz-start"><p class="eyebrow">Concurso</p><h2 class="h-ch">Gran final</h2>
 <p class="lead">12 preguntas · 4 opciones · 20 segundos cada una</p><ol class="gm-rules"><li><b>1</b><span>Por equipos y por turnos: leed la pregunta y elegid una opción.</span></li><li><b>2</b><span>Tenéis <b>20 segundos</b> por pregunta.</span></li><li><b>3</b><span>Si falláis o se acaba el tiempo, <b>rebota</b> al siguiente equipo.</span></li></ol><button class="btn btn--dark qz-go" type="button">▶ Empezar</button></div>
@@ -983,14 +1011,27 @@ html.emb.full,html.emb.full body{background:#000}
       lines.forEach((ln, k) => { const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); ts.setAttribute('x', x); ts.setAttribute('y', y + (k - (lines.length - 1) / 2) * 28 + 9); ts.textContent = ln; t.appendChild(ts); });
     });
     wheel.style.transition = 'transform 3.2s cubic-bezier(.17,.67,.2,1)';
-    const rsl = wheel.closest('.slide'), rtm = rsl.querySelector('.tm');
-    rsl.addEventListener('enter', () => { rsl.classList.remove('gm-on'); stopTimer(rtm); K.textContent = 'Gira la ruleta'; Q.textContent = '…'; A.textContent = ''; A.closest('.rv').classList.remove('show'); });
-    let rot = 0; const K = document.getElementById('rlK'), Q = document.getElementById('rlQ'), A = document.getElementById('rlA');
-    document.getElementById('spin').onclick = () => {
-      const i = Math.floor(Math.random() * n); rot += 1440 + (360 - (i * seg + seg / 2)) - (rot % 360);
-      wheel.style.transform = `rotate(${rot}deg)`; K.textContent = '…'; Q.textContent = '…'; A.textContent = ''; A.closest('.rv').classList.remove('show');
-      stopTimer(rtm); setTimeout(() => { const qs = cats[names[i]], q = qs[Math.floor(Math.random() * qs.length)]; K.textContent = names[i]; Q.textContent = q[0]; A.textContent = q[1]; startTimer(rtm); }, 3300);
-    };
+    const rsl = wheel.closest('.slide'), rtm = rsl.querySelector('.tm'), card = document.getElementById('rlCard');
+    const K = document.getElementById('rlK'), Q = document.getElementById('rlQ'), A = document.getElementById('rlA'), RES = document.getElementById('rlRes');
+    let rot = 0, q = null, busy = false;
+    const set = (st, k, qq, a, res, cls) => { card.dataset.st = st; if (k != null) K.textContent = k; if (qq != null) Q.textContent = qq; A.textContent = a || ''; RES.textContent = res || ''; RES.className = 'rl-res ' + (cls || ''); };
+    const reset = () => { stopTimer(rtm); set('spin', 'Turno de un equipo', 'Gira la ruleta para sacar una pregunta.'); };
+    function spin() {
+      if (busy) return; busy = true; stopTimer(rtm); set('spinning', 'Girando…', '…');
+      const i = Math.floor(Math.random() * n); rot += 1440 + (360 - (i * seg + seg / 2)) - (rot % 360); wheel.style.transform = `rotate(${rot}deg)`;
+      setTimeout(() => { busy = false; const qs = cats[names[i]]; q = qs[Math.floor(Math.random() * qs.length)]; set('ask', names[i], q[0]); startTimer(rtm); }, 3300);
+    }
+    rtm.addEventListener('tmend', () => { if (card.dataset.st === 'ask') set('fail', null, null, q[1], '⏱ ¡Tiempo! Rebote: juega el siguiente equipo', 'ko'); });
+    card.addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+      if (a === 'spin' || a === 'again') spin();
+      else if (a === 'check') { stopTimer(rtm); set('check', null, null, q[1], '¿Lo habéis acertado?'); }
+      else if (a === 'ok') set('win', null, null, q[1], '✓ ¡Punto! Volvéis a girar', 'okk');
+      else if (a === 'ko') set('fail', null, null, q[1], '✗ Rebote: juega el siguiente equipo', 'ko');
+      else if (a === 'next') reset();
+    });
+    wheel.addEventListener('click', () => { if (['spin', 'win'].includes(card.dataset.st)) spin(); });
+    rsl.addEventListener('enter', () => { rsl.classList.remove('gm-on'); reset(); });
   }
 
   // concursos de 4 opciones
