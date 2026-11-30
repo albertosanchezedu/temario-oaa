@@ -33,8 +33,11 @@
       radial-gradient(50% 60% at 60% 100%, rgba(251,220,194,.7) 0%, transparent 70%); }
 
   /* Diapositivas */
-  .pantalla { position: relative; border-radius: 16px; overflow: hidden; background: #000;
-    box-shadow: 0 0 0 1px #1c1c1f0f, 0 14px 34px -18px #1c1c1f59; }
+  .pantalla { position: relative; border-radius: 16px; overflow: hidden; background: #f6f5f1;
+    box-shadow: 0 14px 34px -18px #1c1c1f40; transform: translateZ(0); }
+  /* Filo fino por encima del iframe: el borde redondeado queda limpio */
+  .pantalla::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 0 1px #1c1c1f1f, inset 0 1px 0 #ffffff80; }
   .pantalla iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 
   /* Panel de Alberto (como el de Cubic Lab) */
