@@ -534,7 +534,7 @@ body.list{background:#2a2a30}
 .qz-prev{height:80px;font-size:26px}
 .qz-q{min-height:120px}
 /* siempre a pantalla completa: sin marco oscuro ni scroll */
-html,body,body.list{background:#f6f5f1;padding:0!important;overflow:hidden}
+html,body,body.list{background:#000;padding:0!important;overflow:hidden}
 body .slide,body:not(.fs) .slide{border-radius:0;box-shadow:none}
 .ctrl{left:auto;right:16px;bottom:14px;transform:none;opacity:.85}
 .idle .ctrl{opacity:0}
@@ -899,7 +899,8 @@ body .slide,body:not(.fs) .slide{border-radius:0;box-shadow:none}
       wraps.forEach(x => { x.style.width = ''; x.style.height = ''; x.style.margin = ''; });
       slides.forEach(s => s.style.removeProperty('--k'));
       const w = innerWidth, h = innerHeight;
-      stage.style.setProperty('--k', Math.min(w / 1920, h / 1080)); stage.style.top = '50%';
+      const a = w / 1920, b = h / 1080, r = Math.max(a, b) / Math.min(a, b);
+      stage.style.setProperty('--k', r < 1.03 ? Math.max(a, b) : Math.min(a, b)); stage.style.top = '50%';
     }
   }
   addEventListener('resize', fit);
