@@ -73,6 +73,21 @@
   @keyframes sube { from { opacity: 0; transform: translate(-44%, 1.2vw); } }
   @keyframes entra { from { opacity: 0; transform: translateY(.5vw) scale(.97); } }
   @media (prefers-reduced-motion: reduce) { .figura img, .bocadillo { animation: none; } }
+
+  /* Móvil: el iframe es más alto que ancho/2 → diapositivas arriba y Alberto debajo, en horizontal */
+  @media (max-aspect-ratio: 2/1) {
+    .bloque { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 8px; border-radius: 18px; }
+    .pantalla { aspect-ratio: 16 / 9; border-radius: 12px; }
+    .panel { grid-template-columns: minmax(0, 1fr) 84px; grid-template-rows: minmax(0, 1fr) auto; gap: 8px 6px; padding: 10px; border-radius: 14px; }
+    .bocadillo { grid-column: 1; grid-row: 1; align-self: center; padding: 9px 12px; border-radius: 12px; }
+    .bocadillo::after { bottom: auto; left: auto; top: 50%; right: -5px; margin: -5px 0 0; width: 10px; height: 10px; border-radius: 0 3px 0 0; }
+    .quien { font-size: 10px; margin-bottom: 4px; }
+    .texto { font-size: 13px; line-height: 1.35; }
+    .figura { grid-column: 2; grid-row: 1 / 3; }
+    .figura img { height: 118%; transform: translateX(-50%); filter: none; animation: none; }
+    .boton { grid-column: 1; grid-row: 2; height: 36px; gap: 8px; font-size: 13px; }
+    .boton svg { width: 15px; height: 15px; }
+  }
 </style>
 </head>
 <body>
