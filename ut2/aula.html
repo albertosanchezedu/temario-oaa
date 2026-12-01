@@ -75,7 +75,7 @@
   @media (prefers-reduced-motion: reduce) { .figura img, .bocadillo { animation: none; } }
 
   /* Móvil: el iframe es más alto que ancho/2 → diapositivas arriba y Alberto debajo, en horizontal */
-  @media (max-aspect-ratio: 2/1) {
+  @media (max-aspect-ratio: 2/1) and (max-width: 640px) {
     .bloque { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 8px; border-radius: 18px; }
     .pantalla { aspect-ratio: 16 / 9; border-radius: 12px; }
     .panel { grid-template-columns: minmax(0, 1fr) 84px; grid-template-rows: minmax(0, 1fr) auto; gap: 8px 6px; padding: 10px; border-radius: 14px; }
