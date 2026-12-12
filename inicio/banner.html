@@ -6,41 +6,45 @@
 <title>Contacto · Alberto Sánchez Cabanillas</title>
 <style>
 /* Píldora de contacto para la sección «Inicio» de Moodle (igual en todos los módulos).
-   Va en un iframe de 140 px de alto con fondo transparente: la barra es de cristal
-   y lleva detrás un resplandor suave con los colores de la web, para que destaque sobre el blanco de Moodle. */
-@font-face{font-family:B;font-weight:800;src:url(img/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+   banner.html?n={firstname} → «Hola, Lucía.» (si no llega el nombre: «Hola.»)
+   Va en un iframe con fondo transparente; deja aire alrededor para que la sombra se difumine sin cortes. */
 @font-face{font-family:I;font-weight:400;src:url(img/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:I;font-weight:600;src:url(img/inter-latin-600-normal.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:transparent;overflow:hidden}
-body{font-family:I,Inter,system-ui,sans-serif;color:#1c1c1f;display:grid;place-items:center;padding:0 14px}
+body{font-family:I,Inter,system-ui,sans-serif;color:#1c1c1f;display:grid;align-items:center;padding:0 24px}
 
-.w{position:relative;width:100%;isolation:isolate}
-/* resplandor de colores detrás del cristal */
-.w::before{content:"";position:absolute;z-index:-1;inset:2px 6%;border-radius:999px;filter:blur(12px);opacity:.9;
-  background:linear-gradient(90deg,rgba(207,224,203,.95),rgba(251,220,194,.9) 45%,rgba(227,216,250,.95));
-  animation:respira 7s ease-in-out infinite}
-@keyframes respira{50%{opacity:.6;transform:scaleX(.97)}}
+.w{position:relative;isolation:isolate}
+/* resplandor de colores detrás del cristal, muy difuminado */
+.w::before{content:"";position:absolute;z-index:-1;inset:8px 8%;border-radius:999px;filter:blur(22px);opacity:.75;
+  background:linear-gradient(90deg,rgba(207,224,203,1),rgba(251,220,194,.95) 45%,rgba(227,216,250,1));
+  animation:respira 8s ease-in-out infinite}
+@keyframes respira{50%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.w::before{animation:none}}
 
-.bar{display:flex;align-items:center;gap:16px;min-height:76px;padding:8px 10px 8px 8px;border-radius:999px;
-  background:linear-gradient(150deg,#ffffffd9,#ffffff99 55%,#ffffffc7);
+.bar{display:flex;align-items:center;gap:18px;padding:14px 16px 14px 14px;border-radius:999px;
+  background:linear-gradient(150deg,#ffffffe6,#ffffffb3 55%,#ffffffd9);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff8c,0 0 0 1px #1c1c1f10,0 14px 34px -18px #1c1c1f55}
-.av{flex:none;width:60px;height:60px;border-radius:50%;display:block;background:#e7e9ee;
-  box-shadow:0 0 0 3px #fff,0 0 0 5px #2F4FA3,0 8px 18px -8px #1c1c1f66}
-.t{flex:1 1 auto;min-width:0;font-size:16px;line-height:1.35;color:#5d5d66}
-.t b{font:800 19px/1.2 B,sans-serif;letter-spacing:-.02em;color:#1c1c1f;margin-right:6px}
-.btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:#1c1c1f;color:#fff;text-decoration:none;
-  font:600 15px/1 I,sans-serif;box-shadow:0 10px 24px -12px #1c1c1fb3;transition:transform .2s,box-shadow .2s}
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffffa6,0 0 0 1px #1c1c1f0d,0 12px 28px -16px #1c1c1f40}
+.av{flex:none;width:56px;height:56px;border-radius:50%;display:block;background:#e7e9ee;
+  box-shadow:0 0 0 3px #fff,0 0 0 5px #2F4FA3}
+.t{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+.h{font:600 18px/1.25 I,sans-serif;color:#1c1c1f}
+.p{font:400 15px/1.35 I,sans-serif;color:#5d5d66}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;background:#1c1c1f;color:#fff;text-decoration:none;
+  font:600 15px/1 I,sans-serif;box-shadow:0 8px 18px -10px #1c1c1f99;transition:transform .2s,box-shadow .2s}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px #1c1c1fcc}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 24px -12px #1c1c1faa}
 .btn:focus-visible{outline:3px solid #2f4fa3;outline-offset:3px}
 
+/* móvil: tarjeta redondeada; foto y saludo arriba, botón a todo el ancho debajo */
 @media (max-width:560px){
-  .bar{gap:12px}.av{width:50px;height:50px}
-  .t{font-size:14px}.t b{display:block;font-size:17px;margin:0 0 2px}
-  .btn{padding:12px}.btn span{display:none}
+  body{padding:0 14px}
+  .w::before{inset:14px 10%;border-radius:28px}
+  .bar{flex-wrap:wrap;gap:14px;border-radius:28px;padding:16px}
+  .av{width:50px;height:50px}
+  .t{flex:1 1 0}.h{font-size:17px}.p{font-size:14px}
+  .btn{flex:1 1 100%;padding:13px}
 }
 </style>
 </head>
@@ -48,9 +52,18 @@ body{font-family:I,Inter,system-ui,sans-serif;color:#1c1c1f;display:grid;place-i
 <div class="w">
   <div class="bar">
     <img class="av" src="img/avatar.webp" alt="Alberto, tu profe">
-    <p class="t"><b>¿Alguna duda?</b>Puedes contactar conmigo haciendo clic aquí.</p>
-    <a class="btn" href="https://aulavirtual33.educa.madrid.org/ies.luisbraille.coslada/message/index.php" target="_top" aria-label="Escríbeme por la mensajería de Moodle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg><span>Escríbeme</span></a>
+    <div class="t">
+      <p class="h" id="hola">Hola.</p>
+      <p class="p">Puedes contactar conmigo haciendo clic aquí.</p>
+    </div>
+    <a class="btn" href="https://aulavirtual33.educa.madrid.org/ies.luisbraille.coslada/message/index.php" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>Escríbeme</a>
   </div>
 </div>
+<script>
+(function(){
+  var n=(new URLSearchParams(location.search).get('n')||'').trim();
+  if(n && n.indexOf('{')<0 && n.length<40) document.getElementById('hola').textContent='Hola, '+n.split(' ')[0]+'.';
+})();
+</script>
 </body>
 </html>
