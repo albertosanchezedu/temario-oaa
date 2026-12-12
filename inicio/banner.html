@@ -16,7 +16,7 @@ body{font-family:I,Inter,system-ui,sans-serif;color:#1c1c1f;display:grid;align-i
 
 .w{position:relative;isolation:isolate}
 /* resplandor de colores detrás del cristal, muy difuminado */
-.w::before{content:"";position:absolute;z-index:-1;inset:8px 8%;border-radius:999px;filter:blur(22px);opacity:.75;
+.w::before{content:"";position:absolute;z-index:-1;inset:16px 10%;border-radius:999px;filter:blur(14px);opacity:.7;
   background:linear-gradient(90deg,rgba(207,224,203,1),rgba(251,220,194,.95) 45%,rgba(227,216,250,1));
   animation:respira 8s ease-in-out infinite}
 @keyframes respira{50%{opacity:.5}}
@@ -25,7 +25,7 @@ body{font-family:I,Inter,system-ui,sans-serif;color:#1c1c1f;display:grid;align-i
 .bar{display:flex;align-items:center;gap:18px;padding:14px 16px 14px 14px;border-radius:999px;
   background:linear-gradient(150deg,#ffffffe6,#ffffffb3 55%,#ffffffd9);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffffa6,0 0 0 1px #1c1c1f0d,0 12px 28px -16px #1c1c1f40}
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffffa6,0 0 0 1px #1c1c1f0d,0 10px 22px -14px #1c1c1f38}
 .av{flex:none;width:56px;height:56px;border-radius:50%;display:block;background:#e7e9ee;
   box-shadow:0 0 0 3px #fff,0 0 0 5px #2F4FA3}
 .t{flex:1 1 auto;min-width:0;display:grid;gap:2px}
@@ -40,7 +40,7 @@ body{font-family:I,Inter,system-ui,sans-serif;color:#1c1c1f;display:grid;align-i
 /* móvil: tarjeta redondeada; foto y saludo arriba, botón a todo el ancho debajo */
 @media (max-width:560px){
   body{padding:0 14px}
-  .w::before{inset:14px 10%;border-radius:28px}
+  .w::before{inset:24px 12%;border-radius:28px}
   .bar{flex-wrap:wrap;gap:14px;border-radius:28px;padding:16px}
   .av{width:50px;height:50px}
   .t{flex:1 1 0}.h{font-size:17px}.p{font-size:14px}
