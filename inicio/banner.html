@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Operaciones auxiliares de almacenaje · Bienvenida</title>
+<title>Bienvenida · Alberto Sánchez Cabanillas</title>
 <style>
 /* Banner de bienvenida para la sección «Inicio» de Moodle.
    Va en un iframe; todo se mide en vw (ancho del iframe). Proporción en ordenador: 100 × 30.
@@ -12,9 +12,7 @@
 @font-face{font-family:I;font-weight:400;src:url(img/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:I;font-weight:600;src:url(img/inter-latin-600-normal.woff2) format("woff2")}
 :root{
-  --nivel:#9DB59A;            /* FP Básica · salvia (Superior #2F4FA3 · Medio #E8762B) */
-  --nivel-osc:#58795A;
-  --text:#1c1c1f;--muted:#5d5d66;--line:#1c1c1f14;
+    --text:#1c1c1f;--muted:#5d5d66;--line:#1c1c1f14;
 }
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:transparent;overflow:hidden}
@@ -25,28 +23,26 @@ body{font-family:I,Inter,system-ui,sans-serif;color:var(--text)}
 .b::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
   radial-gradient(55% 80% at 0% 0%,rgba(207,224,203,.7),transparent 70%),
   radial-gradient(45% 70% at 60% 110%,rgba(251,220,194,.6),transparent 70%)}
-/* resplandor del color del nivel detrás de Alberto */
-.b::after{content:"";position:absolute;z-index:-1;right:-6vw;top:-8vw;width:52vw;height:52vw;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--nivel) 75%,transparent),color-mix(in srgb,var(--nivel) 30%,transparent) 55%,transparent)}
-
+/* halo lila suave a la derecha, como la web (genérico para todos los módulos) */
+.b::after{content:"";position:absolute;z-index:-1;right:-8vw;top:-10vw;width:50vw;height:50vw;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(227,216,250,.85),rgba(227,216,250,.35) 55%,transparent)}
 /* texto */
 .t{padding:0 3vw 0 5vw;display:grid;gap:1.3vw;align-content:center}
-.eb{font:600 1.15vw/1.2 I,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--nivel-osc)}
-h1{font:800 4.4vw/.98 B,sans-serif;letter-spacing:-.035em}
+h1{font:800 5vw/.98 B,sans-serif;letter-spacing:-.035em}
 h1 i{font-style:normal;color:#EF8A3C}
-.p{font-size:1.45vw;line-height:1.5;color:#2f2f35;max-width:44ch}
+.p{font-size:1.75vw;line-height:1.4;color:#2f2f35;max-width:30ch}
 .p b{font-weight:600;color:var(--text)}
-.chip{display:inline-flex;align-items:center;gap:.3em;padding:.05em .5em;border-radius:.5em;background:color-mix(in srgb,var(--nivel) 25%,white);font-weight:600}
 .btn{justify-self:start;display:inline-flex;align-items:center;gap:.6em;margin-top:.4vw;padding:clamp(8px,1.05vw,14px) clamp(16px,2.2vw,30px);border-radius:999px;
   background:#1c1c1f;color:#fff;text-decoration:none;font:600 clamp(12px,1.3vw,17px)/1 I,sans-serif;box-shadow:0 10px 24px -12px #1c1c1fb3;transition:transform .2s,box-shadow .2s}
+.btn svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px #1c1c1fcc}
 .btn:focus-visible{outline:3px solid #2f4fa3;outline-offset:3px}
 
 /* escena: Alberto + objetos flotando sobre su mano */
 .e{position:relative;height:100%;width:40vw}
-.al{position:absolute;right:4vw;bottom:-6vw;height:34vw;width:auto;display:block;filter:drop-shadow(0 1vw 1.4vw #1c1c1f33)}
-/* --hx/--hy: punto encima de la mano (desde arriba-izq de la escena) */
-.o{position:absolute;left:var(--hx,10vw);top:var(--hy,8vw);width:0;height:0}
+.al{position:absolute;right:4vw;bottom:-6vw;height:34vw;width:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 92%);mask-image:linear-gradient(to bottom,#000 62%,transparent 92%)}
+/* objetos del módulo flotando alrededor de Alberto (cambian con ?m=) */
+.o{position:absolute;inset:0;pointer-events:none}
 .o img{position:absolute;display:block;filter:drop-shadow(0 .8vw .9vw #1c1c1f40);animation:f var(--d,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes f{0%,100%{transform:translate(0,0) rotate(var(--r,0deg))}50%{transform:translate(var(--mx,0),var(--my,-.6vw)) rotate(calc(var(--r,0deg) + var(--rr,2deg)))}}
 @media (prefers-reduced-motion:reduce){.o img{animation:none}}
@@ -56,10 +52,10 @@ h1 i{font-style:normal;color:#EF8A3C}
   .b{grid-template-columns:1fr;grid-template-rows:62vw auto;align-items:start}
   .e{order:-1;width:100%;height:62vw;overflow:hidden}
   .al{right:8vw;bottom:-10vw;height:66vw}
-  .o{left:var(--hxm,24vw);top:var(--hym,14vw);transform:scale(1.85);transform-origin:0 0}
+  .o{transform:scale(2.35);transform-origin:0 0;left:2vw}
   .b::after{right:-20vw;top:-25vw;width:110vw;height:110vw}
   .t{padding:4vw 6vw 7vw;gap:3vw}
-  .eb{font-size:3.2vw}h1{font-size:10vw}.p{font-size:4vw;max-width:none}
+  h1{font-size:11vw}.p{font-size:4.6vw;max-width:none}
   .btn{font-size:15px;padding:12px 22px}
 }
 </style>
@@ -67,26 +63,27 @@ h1 i{font-style:normal;color:#EF8A3C}
 <body>
 <div class="b">
   <div class="t">
-    <p class="eb">Operaciones auxiliares de almacenaje</p>
     <h1 id="hola">Hola<i>.</i></h1>
-    <p class="p">Soy <b>Alberto</b>, tu profe. Puedes contactar conmigo a través de la herramienta <span class="chip">Mensaje 💬</span>, situada en la parte superior derecha de la pantalla, o desde aquí:</p>
-    <a class="btn" href="https://aulavirtual33.educa.madrid.org/ies.luisbraille.coslada/message/index.php" target="_top">💬 Escribir un mensaje</a>
+    <p class="p">¿Tienes alguna duda? Escríbeme y te respondo.</p>
+    <a class="btn" href="https://aulavirtual33.educa.madrid.org/ies.luisbraille.coslada/message/index.php" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>Escríbeme</a>
   </div>
   <div class="e">
     <img class="al" src="img/alberto.webp" alt="Alberto, tu profe">
-    <div class="o" style="--hx:8vw;--hy:13vw;--hxm:22vw;--hym:27vw">
-      <!-- principal sobre la mano -->
-      <img src="img/rack.webp" alt="" style="left:-4vw;top:-8.5vw;height:8.5vw;--d:6s;--my:-.7vw;--rr:1deg">
-      <!-- auxiliares girando alrededor -->
-      <img src="img/casco.webp" alt="" style="left:-9.5vw;top:-9vw;height:3.2vw;--r:-12deg;--d:5.2s;--dl:-1s;--mx:.4vw;--my:-.5vw;--rr:4deg">
-      <img src="img/caja-azul.webp" alt="" style="left:5vw;top:-6.5vw;height:3vw;--r:8deg;--d:6.8s;--dl:-2.5s;--mx:-.3vw;--my:.5vw;--rr:-3deg">
-      <img src="img/guantes.webp" alt="" style="left:-8.5vw;top:-3.2vw;height:2.6vw;--r:14deg;--d:7.4s;--dl:-.6s;--mx:.3vw;--my:-.4vw;--rr:-4deg">
-      <img src="img/cajita.webp" alt="" style="left:4vw;top:-11vw;height:1.6vw;--r:-16deg;--d:5.8s;--dl:-3.2s;--my:-.4vw;--rr:6deg;filter:blur(1px) drop-shadow(0 .5vw .6vw #1c1c1f33)">
-    </div>
+    <div class="o" id="obj"></div>
   </div>
 </div>
 <script>
 (function(){
+
+  // objetos flotantes según el módulo: banner.html?m=oaa|loa|dig|dpv
+  var m=(new URLSearchParams(location.search).get('m')||'oaa').toLowerCase();
+  if(!/^(oaa|loa|dig|dpv)$/.test(m)) m='oaa';
+  // hueco: [izq, arriba, alto] en vw dentro de la escena (40 × 30 vw), giro, duración, retardo, desenfoque
+  var H={p:[1,10.5,8.5,-4,6.5,0,0],a:[6.5,1.5,3.6,-12,5.4,-1.2,0],b:[35.5,12,3.4,10,7,-2.6,0],c:[-2.5,21,4,8,7.6,-.7,.4],d:[17,.5,1.8,-16,5.8,-3.3,1.2]};
+  var o=document.getElementById('obj');
+  Object.keys(H).forEach(function(k){var v=H[k],im=new Image();im.src='img/'+m+'/'+k+'.webp';im.alt='';
+    im.style.cssText='left:'+v[0]+'vw;top:'+v[1]+'vw;height:'+v[2]+'vw;--r:'+v[3]+'deg;--d:'+v[4]+'s;--dl:'+v[5]+'s;--my:-.6vw;--mx:'+(k=='b'?'-.3vw':'.3vw')+';--rr:'+(k=='p'?'1.5deg':'4deg')+(v[6]?';filter:blur('+v[6]+'px) drop-shadow(0 .6vw .7vw #1c1c1f33)':'');
+    o.appendChild(im)});
   var n=new URLSearchParams(location.search).get('n')||'';
   n=n.trim();
   // si FilterCodes no está o no ha sustituido la etiqueta, se queda en «Hola.»
