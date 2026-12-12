@@ -5,58 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bienvenida · Alberto Sánchez Cabanillas</title>
 <style>
-/* Banner de bienvenida para la sección «Inicio» de Moodle.
-   Va en un iframe; todo se mide en vw (ancho del iframe). Proporción en ordenador: 100 × 30.
-   El nombre llega por la URL: banner.html?n={firstname} (FilterCodes de Moodle). */
+/* Banner de bienvenida para la sección «Inicio» de Moodle (genérico para todos los módulos).
+   Va en un iframe; todo se mide en vw. Proporción en ordenador: 100 × 22.
+   banner.html?m=oaa|loa|dig|dpv&n={firstname}
+   m → objetos del módulo (la misma composición que su portada) · n → nombre (FilterCodes). */
 @font-face{font-family:B;font-weight:800;src:url(img/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:I;font-weight:400;src:url(img/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:I;font-weight:600;src:url(img/inter-latin-600-normal.woff2) format("woff2")}
-:root{
-    --text:#1c1c1f;--muted:#5d5d66;--line:#1c1c1f14;
-}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:transparent;overflow:hidden}
-body{font-family:I,Inter,system-ui,sans-serif;color:var(--text)}
+body{font-family:I,Inter,system-ui,sans-serif;color:#1c1c1f}
 
-.b{position:absolute;inset:0;border-radius:24px;overflow:hidden;isolation:isolate;background:#f6f5f1;box-shadow:inset 0 0 0 1px var(--line);
-  display:grid;grid-template-columns:minmax(0,1fr) 40vw;align-items:center}
-.b::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
-  radial-gradient(55% 80% at 0% 0%,rgba(207,224,203,.7),transparent 70%),
-  radial-gradient(45% 70% at 60% 110%,rgba(251,220,194,.6),transparent 70%)}
-/* halo lila suave a la derecha, como la web (genérico para todos los módulos) */
-.b::after{content:"";position:absolute;z-index:-1;right:-8vw;top:-10vw;width:50vw;height:50vw;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(227,216,250,.85),rgba(227,216,250,.35) 55%,transparent)}
+.b{position:absolute;inset:0;border-radius:24px;overflow:hidden;isolation:isolate;background:#f6f5f1;box-shadow:inset 0 0 0 1px #1c1c1f14;
+  display:flex;align-items:center}
+.b::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(40% 90% at 0% 0%,rgba(207,224,203,.7),transparent 70%),
+  radial-gradient(35% 100% at 92% 30%,rgba(227,216,250,.85),transparent 70%),
+  radial-gradient(40% 80% at 50% 110%,rgba(251,220,194,.6),transparent 70%)}
+
 /* texto */
-.t{padding:0 3vw 0 5vw;display:grid;gap:1.3vw;align-content:center}
-h1{font:800 5vw/.98 B,sans-serif;letter-spacing:-.035em}
+.t{flex:none;padding-left:5vw;display:grid;gap:1vw;align-content:center}
+h1{font:800 4.4vw/.95 B,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 h1 i{font-style:normal;color:#EF8A3C}
-.p{font-size:1.75vw;line-height:1.4;color:#2f2f35;max-width:30ch}
-.p b{font-weight:600;color:var(--text)}
-.btn{justify-self:start;display:inline-flex;align-items:center;gap:.6em;margin-top:.4vw;padding:clamp(8px,1.05vw,14px) clamp(16px,2.2vw,30px);border-radius:999px;
-  background:#1c1c1f;color:#fff;text-decoration:none;font:600 clamp(12px,1.3vw,17px)/1 I,sans-serif;box-shadow:0 10px 24px -12px #1c1c1fb3;transition:transform .2s,box-shadow .2s}
+.p{font-size:1.6vw;line-height:1.35;color:#2f2f35;white-space:nowrap}
+.btn{justify-self:start;display:inline-flex;align-items:center;gap:.55em;margin-top:.5vw;padding:clamp(8px,.95vw,14px) clamp(16px,2vw,28px);border-radius:999px;
+  background:#1c1c1f;color:#fff;text-decoration:none;font:600 clamp(12px,1.25vw,17px)/1 I,sans-serif;box-shadow:0 10px 24px -12px #1c1c1fb3;transition:transform .2s,box-shadow .2s}
 .btn svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px #1c1c1fcc}
 .btn:focus-visible{outline:3px solid #2f4fa3;outline-offset:3px}
 
-/* escena: Alberto + objetos flotando sobre su mano */
-.e{position:relative;height:100%;width:40vw}
-.al{position:absolute;right:4vw;bottom:-6vw;height:34vw;width:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 92%);mask-image:linear-gradient(to bottom,#000 62%,transparent 92%)}
-/* objetos del módulo flotando alrededor de Alberto (cambian con ?m=) */
-.o{position:absolute;inset:0;pointer-events:none}
-.o img{position:absolute;display:block;filter:drop-shadow(0 .8vw .9vw #1c1c1f40);animation:f var(--d,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
-@keyframes f{0%,100%{transform:translate(0,0) rotate(var(--r,0deg))}50%{transform:translate(var(--mx,0),var(--my,-.6vw)) rotate(calc(var(--r,0deg) + var(--rr,2deg)))}}
+/* objetos del módulo: misma composición que la portada, escalada */
+.k{position:relative;flex:1 1 auto;height:100%}
+.o{position:absolute;left:50%;top:50%}
+.o img{position:absolute;display:block;filter:drop-shadow(0 .6vw .7vw #1c1c1f3d);animation:f var(--d,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes f{0%,100%{transform:translate(0,0) rotate(var(--r,0deg))}50%{transform:translate(var(--mx,0),var(--my,-.5vw)) rotate(calc(var(--r,0deg) + var(--rr,2deg)))}}
 @media (prefers-reduced-motion:reduce){.o img{animation:none}}
 
-/* móvil: escena arriba, texto debajo y a la izquierda */
+/* Alberto saludando, con corte difuminado abajo */
+.a{position:relative;flex:none;width:24vw;height:100%}
+.a img{position:absolute;right:3vw;top:2vw;height:26vw;width:auto;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 80%);mask-image:linear-gradient(to bottom,#000 55%,transparent 80%)}
+
+/* móvil: objetos y Alberto arriba; texto debajo a la izquierda */
 @media (max-aspect-ratio:2/1){
-  .b{grid-template-columns:1fr;grid-template-rows:62vw auto;align-items:start}
-  .e{order:-1;width:100%;height:62vw;overflow:hidden}
-  .al{right:8vw;bottom:-10vw;height:66vw}
-  .o{transform:scale(2.35);transform-origin:0 0;left:2vw}
-  .b::after{right:-20vw;top:-25vw;width:110vw;height:110vw}
-  .t{padding:4vw 6vw 7vw;gap:3vw}
-  h1{font-size:11vw}.p{font-size:4.6vw;max-width:none}
-  .btn{font-size:15px;padding:12px 22px}
+  .b{flex-wrap:wrap;align-content:flex-start}
+  .k{order:1;flex:0 0 56%;height:52vw}
+  .a{order:2;flex:0 0 44%;height:52vw;width:auto}
+  .a img{right:2vw;top:5vw;height:58vw}
+  .t{order:3;flex:0 0 100%;padding:5vw 6vw 7vw;gap:2.5vw}
+  h1{font-size:11vw}.p{font-size:4.4vw;white-space:normal}.btn{font-size:15px;padding:12px 22px}
 }
 </style>
 </head>
@@ -67,30 +64,30 @@ h1 i{font-style:normal;color:#EF8A3C}
     <p class="p">¿Tienes alguna duda? Escríbeme y te respondo.</p>
     <a class="btn" href="https://aulavirtual33.educa.madrid.org/ies.luisbraille.coslada/message/index.php" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>Escríbeme</a>
   </div>
-  <div class="e">
-    <img class="al" src="img/alberto.webp" alt="Alberto, tu profe">
-    <div class="o" id="obj"></div>
-  </div>
+  <div class="k"><div class="o" id="obj"></div></div>
+  <div class="a"><img src="img/alberto.webp" alt="Alberto saludando"></div>
 </div>
+<script src="objetos.js"></script>
 <script>
 (function(){
-
-  // objetos flotantes según el módulo: banner.html?m=oaa|loa|dig|dpv
-  var m=(new URLSearchParams(location.search).get('m')||'oaa').toLowerCase();
-  if(!/^(oaa|loa|dig|dpv)$/.test(m)) m='oaa';
-  // hueco: [izq, arriba, alto] en vw dentro de la escena (40 × 30 vw), giro, duración, retardo, desenfoque
-  var H={p:[1,10.5,8.5,-4,6.5,0,0],a:[6.5,1.5,3.6,-12,5.4,-1.2,0],b:[35.5,12,3.4,10,7,-2.6,0],c:[-2.5,21,4,8,7.6,-.7,.4],d:[17,.5,1.8,-16,5.8,-3.3,1.2]};
-  var o=document.getElementById('obj');
-  Object.keys(H).forEach(function(k){var v=H[k],im=new Image();im.src='img/'+m+'/'+k+'.webp';im.alt='';
-    im.style.cssText='left:'+v[0]+'vw;top:'+v[1]+'vw;height:'+v[2]+'vw;--r:'+v[3]+'deg;--d:'+v[4]+'s;--dl:'+v[5]+'s;--my:-.6vw;--mx:'+(k=='b'?'-.3vw':'.3vw')+';--rr:'+(k=='p'?'1.5deg':'4deg')+(v[6]?';filter:blur('+v[6]+'px) drop-shadow(0 .6vw .7vw #1c1c1f33)':'');
-    o.appendChild(im)});
-  var n=new URLSearchParams(location.search).get('n')||'';
-  n=n.trim();
-  // si FilterCodes no está o no ha sustituido la etiqueta, se queda en «Hola.»
+  var q=new URLSearchParams(location.search);
+  // nombre (si FilterCodes no lo sustituye, se queda en «Hola.»)
+  var n=(q.get('n')||'').trim();
   if(n && n.indexOf('{')<0 && n.length<40){
     var h=document.getElementById('hola'); h.textContent='Hola, '+n.split(' ')[0];
     var i=document.createElement('i'); i.textContent='.'; h.appendChild(i);
   }
+  // objetos del módulo: la composición de su portada (caja en px de portada) escalada a la escena
+  var m=(q.get('m')||'oaa').toLowerCase(); var D=window.OBJ[m]||window.OBJ.oaa;
+  var mob=matchMedia('(max-aspect-ratio:2/1)').matches;
+  var s=(mob?30:16)/600;                  // vw por px de portada
+  var W=D.caja[0]*s, H=D.caja[1]*s, o=document.getElementById('obj');
+  o.style.marginLeft=(-W/2)+'vw'; o.style.marginTop=(-H/2)+'vw'; o.style.width=W+'vw'; o.style.height=H+'vw';
+  D.o.forEach(function(v,k){var im=new Image(); im.src='img/'+m+'/'+v[0]; im.alt='';
+    var css='left:'+(v[1]*s)+'vw;top:'+(v[2]*s)+'vw;height:'+(v[3]*s)+'vw;--r:'+v[4]+'deg;'+
+      '--d:'+(5.4+(k*0.9)%2.6)+'s;--dl:'+(-k*1.1)+'s;--my:'+(v[6]?'-.35vw':'-.5vw')+';--mx:'+(k%2?'.2vw':'-.2vw')+';--rr:'+(v[6]?'1deg':(k%2?'3deg':'-3deg'));
+    if(v[5]) css+=';filter:blur('+(v[5]*s*6).toFixed(2)+'px) drop-shadow(0 .4vw .5vw #1c1c1f33)';
+    im.style.cssText=css; o.appendChild(im)});
 })();
 </script>
 </body>
